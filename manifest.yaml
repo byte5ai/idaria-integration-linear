@@ -1,34 +1,34 @@
 schema_version: "1"
 
 # ===========================================================================
-# @omadia/integration-linear — the Linear connection
+# @idaria/integration-linear — the Linear connection
 # ---------------------------------------------------------------------------
 # A `kind: integration` plugin: it holds the credential for one Linear
 # workspace and publishes the Linear API capability `linear.api@2`. It carries
 # no toolkit, no prompt and no routes — the Linear tools
-# (`@omadia/plugin-linear`) consume the capability.
+# (`@idaria/plugin-linear`) consume the capability.
 #
 # Sources of truth (do not guess):
-#   Runtime contract  omadia/middleware/packages/plugin-api/src/pluginContext.ts
-#   Packaging guide   omadia/docs/creating-plugins.md
+#   Runtime contract  idaria/middleware/packages/plugin-api/src/pluginContext.ts
+#   Packaging guide   idaria/docs/creating-plugins.md
 #   Client contract   ./INTEGRATION.md
 # ===========================================================================
 
 identity:
-  id: "@omadia/integration-linear" # === package.json "name"
+  id: "@idaria/integration-linear" # === package.json "name"
   kind: "integration"
   domain: "linear"
   name: "Linear"
-  version: "0.3.2" # === package.json "version"
+  version: "0.4.0" # === package.json "version"
   # Locale map, not a bare string (#885): a bare string is read as English, so
   # German in this slot would surface as the English description in the Hub.
   description:
-    en: "Connects Omadia to one Linear workspace with a personal API key and publishes the Linear API capability, so other plugins can read and change issues without holding the credential themselves."
-    de: "Verbindet Omadia über einen persönlichen API-Schlüssel mit einem Linear-Arbeitsbereich und stellt die Linear-API als Fähigkeit bereit, damit andere Plugins Aufgaben lesen und ändern können, ohne den Zugangsschlüssel selbst zu kennen."
+    en: "Connects idaria to one Linear workspace with a personal API key and publishes the Linear API capability, so other plugins can read and change issues without holding the credential themselves."
+    de: "Verbindet idaria über einen persönlichen API-Schlüssel mit einem Linear-Arbeitsbereich und stellt die Linear-API als Fähigkeit bereit, damit andere Plugins Aufgaben lesen und ändern können, ohne den Zugangsschlüssel selbst zu kennen."
   authors:
     - name: "byte5 GmbH"
-      email: "info@omadia.ai"
-      url: "https://omadia.ai"
+      email: "info@idaria.ai"
+      url: "https://idaria.ai"
   license: "MIT"
   categories:
     - "integration"
@@ -55,8 +55,8 @@ lifecycle:
 
 setup:
   guide:
-    en: "Create a personal API key in Linear under Settings → Security & access → Personal API keys, then paste it below. The key acts as its owner, so issues created through Omadia are attributed to that person."
-    de: "Legen Sie in Linear unter Einstellungen, Sicherheit und Zugriff einen persönlichen API-Schlüssel an und fügen Sie ihn unten ein. Der Schlüssel handelt im Namen seines Besitzers, deshalb erscheinen über Omadia angelegte Aufgaben unter diesem Namen."
+    en: "Create a personal API key in Linear under Settings → Security & access → Personal API keys, then paste it below. The key acts as its owner, so issues created through idaria are attributed to that person."
+    de: "Legen Sie in Linear unter Einstellungen, Sicherheit und Zugriff einen persönlichen API-Schlüssel an und fügen Sie ihn unten ein. Der Schlüssel handelt im Namen seines Besitzers, deshalb erscheinen über idaria angelegte Aufgaben unter diesem Namen."
   fields:
     - key: "linear_api_key"
       type: "secret"
@@ -86,7 +86,7 @@ provides:
 service_types:
   - service: "linear.api"
     type:
-      from: "@omadia/integration-linear"
+      from: "@idaria/integration-linear"
       name: "LinearClient"
 
 permissions:

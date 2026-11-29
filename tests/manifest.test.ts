@@ -105,9 +105,9 @@ describe('host API', () => {
   // whole module at link time, so the host package may be imported for its
   // types only.
   for (const rel of readdirSync(join(root, 'src')).filter((f) => f.endsWith('.ts'))) {
-    it(`src/${rel} imports @omadia/plugin-api for types only`, () => {
+    it(`src/${rel} imports @idaria/plugin-api for types only`, () => {
       const text = readFileSync(join(root, 'src', rel), 'utf8');
-      const imports = [...text.matchAll(/^import\s+(type\s+)?[^;]*?from\s+'@omadia\/plugin-api';/gms)];
+      const imports = [...text.matchAll(/^import\s+(type\s+)?[^;]*?from\s+'@idaria\/plugin-api';/gms)];
       for (const match of imports) {
         assert.ok(match[1], `src/${rel} has a runtime import: ${match[0]}`);
       }

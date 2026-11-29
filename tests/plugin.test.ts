@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
 
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 import * as plugin from '../src/plugin.js';
 import { LINEAR_API_SERVICE_NAME, activate } from '../src/plugin.js';
@@ -62,7 +62,7 @@ function createHarness(overrides: { http?: boolean; secret?: string | Error } = 
   };
 
   const ctx = {
-    agentId: '@omadia/integration-linear',
+    agentId: '@idaria/integration-linear',
     log: (...args: unknown[]) => {
       logs.push(args.map((a) => String(a)).join(' '));
     },

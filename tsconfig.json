@@ -20,7 +20,7 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@omadia/plugin-api": ["../omadia/middleware/packages/plugin-api/dist/index.d.ts"]
+      "@idaria/plugin-api": ["../idaria/middleware/packages/plugin-api/dist/index.d.ts"]
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts"],

@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
 
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 import { LINEAR_GRAPHQL_ENDPOINT } from '../src/client.js';
 import {
@@ -63,7 +63,7 @@ function createHarness(
   const logs: string[] = [];
 
   const ctx = {
-    agentId: '@omadia/integration-linear',
+    agentId: '@idaria/integration-linear',
     log:
       overrides.log ??
       ((...args: unknown[]) => {

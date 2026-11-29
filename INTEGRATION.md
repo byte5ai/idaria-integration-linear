@@ -1,4 +1,4 @@
-# `@omadia/integration-linear` — Integration Surface
+# `@idaria/integration-linear` — Integration Surface
 
 **Source of truth for anything that consumes the Linear connection.** Read
 this before writing code against it, and do not trust a training-memory of
@@ -8,7 +8,7 @@ obvious upstream equivalent.
 
 Vocabulary (connection, Linear API capability, lookup, workflow state,
 prepared write, commit, preview) is defined in the `CONTEXT.md` of the
-`omadia-integration-linear` source repository. This file uses those terms
+`idaria-integration-linear` source repository. This file uses those terms
 without redefining them; that document is not shipped in the plugin package.
 
 ## Service registry
@@ -29,19 +29,19 @@ secret chain resolve.
 ```yaml
 # manifest.yaml of the consumer
 depends_on:
-  - "@omadia/integration-linear"
+  - "@idaria/integration-linear"
 requires:
   - "linear.api@^2"
 ```
 
 ```typescript
-import type { LinearClient } from '@omadia/integration-linear';
+import type { LinearClient } from '@idaria/integration-linear';
 
 const linear = ctx.services.get<LinearClient>('linear.api');
 if (!linear) {
   throw new Error(
     "linear.api unavailable — declare requires: ['linear.api@^2'] and install " +
-      '@omadia/integration-linear',
+      '@idaria/integration-linear',
   );
 }
 ```
@@ -322,7 +322,7 @@ Exported constants: `LINEAR_GRAPHQL_ENDPOINT`, `DEFAULT_ISSUE_LIMIT` (25),
   `completed` or `canceled`; Linear has no close operation.
 - **These three writes mutate Linear immediately.** The
   prepared-write/preview/commit flow that fronts them for users belongs in the
-  consuming plugin (`@omadia/plugin-linear`), not here — this layer has no
+  consuming plugin (`@idaria/plugin-linear`), not here — this layer has no
   conversation to preview into.
 
 ## Connection status
@@ -485,9 +485,9 @@ const created = await linear.createIssue({
   priority, title, description, labels.
 - ❌ **No documents, attachments, initiatives or customers.**
 - ❌ **No Push.** The connection has no routes and claims no public paths;
-  Linear cannot call into omadia through it.
+  Linear cannot call into idaria through it.
 - ❌ **No per-user identity.** Every call acts as the key's owner, so an issue
-  created through omadia is attributed to that one person. Per-user attribution
+  created through idaria is attributed to that one person. Per-user attribution
   needs OAuth.
 ## Versioning
 

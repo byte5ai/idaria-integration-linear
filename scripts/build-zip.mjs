@@ -17,12 +17,12 @@
  * The host resolves a plugin's bare imports against its OWN node_modules, so
  * anything the host does not already ship has to be inlined. This package has
  * zero runtime dependencies, so bundling only stitches `src/` into one file
- * and keeps `@omadia/plugin-api` external — it is a host-provided peer and
+ * and keeps `@idaria/plugin-api` external — it is a host-provided peer and
  * inlining it would fork the host's own types at runtime.
  *
  * ## Why declarations are emitted separately
  *
- * esbuild does not produce `.d.ts`. `@omadia/plugin-linear` points its tsconfig
+ * esbuild does not produce `.d.ts`. `@idaria/plugin-linear` points its tsconfig
  * `paths` at `dist/plugin.d.ts`, so without step 2 the consumer would compile
  * against nothing. tsc emits declarations only — the runtime JS comes from
  * esbuild, and having two emitters for the same file would be a drift source.
@@ -92,7 +92,7 @@ await build({
   legalComments: 'none',
   logLevel: 'info',
   // Host-provided peer — must resolve from the host's node_modules at runtime.
-  external: ['@omadia/plugin-api'],
+  external: ['@idaria/plugin-api'],
 });
 
 // --- 2) declarations -------------------------------------------------------
