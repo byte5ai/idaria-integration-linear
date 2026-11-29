@@ -161,10 +161,10 @@ describe('request shape', () => {
 describe('lookups', () => {
   it('maps teams', async () => {
     mock.push({
-      data: { teams: connection([{ id: 't1', key: 'OMA', name: 'Omadia' }]) },
+      data: { teams: connection([{ id: 't1', key: 'OMA', name: 'idaria' }]) },
     });
 
-    assert.deepEqual(await client.teams(), [{ id: 't1', key: 'OMA', name: 'Omadia' }]);
+    assert.deepEqual(await client.teams(), [{ id: 't1', key: 'OMA', name: 'idaria' }]);
   });
 
   it('narrows workflow states to one team and orders them by position', async () => {
@@ -453,7 +453,7 @@ const ISSUE_NODE = {
   canceledAt: null,
   state: { id: 's1', name: 'Todo', type: 'unstarted' },
   assignee: { id: 'u1', name: 'Ada Lovelace', displayName: 'ada' },
-  team: { id: 't1', key: 'OMA', name: 'Omadia' },
+  team: { id: 't1', key: 'OMA', name: 'idaria' },
   labels: { nodes: [{ id: 'l1', name: 'bug' }] },
   project: null,
   cycle: null,
@@ -492,7 +492,7 @@ describe('issues', () => {
     assert.equal(issue?.priorityLabel, 'High');
     assert.deepEqual(issue?.state, { id: 's1', name: 'Todo', type: 'unstarted' });
     assert.deepEqual(issue?.assignee, { id: 'u1', name: 'Ada Lovelace', displayName: 'ada' });
-    assert.deepEqual(issue?.team, { id: 't1', key: 'OMA', name: 'Omadia' });
+    assert.deepEqual(issue?.team, { id: 't1', key: 'OMA', name: 'idaria' });
     assert.deepEqual(issue?.labels, ['bug']);
   });
 

@@ -4,7 +4,7 @@
  *
  * Node's built-in runner (`node:test` + `node:assert`) drives the tests;
  * esbuild (already a dev dependency) transpiles each `tests/*.test.ts` into
- * `.test-build/` first. `@omadia/plugin-api` is only ever imported for its
+ * `.test-build/` first. `@idaria/plugin-api` is only ever imported for its
  * types, so the import is erased and nothing has to resolve the host package.
  */
 
@@ -41,7 +41,7 @@ await build({
   target: 'node20',
   sourcemap: 'inline',
   logLevel: 'error',
-  external: ['@omadia/plugin-api'],
+  external: ['@idaria/plugin-api'],
 });
 
 const built = readdirSync(outDir)

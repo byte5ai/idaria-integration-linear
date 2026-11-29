@@ -9,7 +9,7 @@
  *
  * Everything here is LLM-free and host-free: the only thing it needs from the
  * outside is a `fetch`. That is what makes it testable against a mock and what
- * keeps the tool layer (in `@omadia/plugin-linear`) from having to know
+ * keeps the tool layer (in `@idaria/plugin-linear`) from having to know
  * anything about GraphQL.
  *
  * The exported surface is the Linear API capability's contract — see
@@ -438,7 +438,7 @@ const ISSUE_FIELDS = `
 const USER_FIELDS = 'id name displayName email active';
 const COMMENT_FIELDS = 'id body url createdAt user { id name displayName }';
 
-const Q_VIEWER = `query OmadiaLinearViewer { viewer { ${USER_FIELDS} } }`;
+const Q_VIEWER = `query IdariaLinearViewer { viewer { ${USER_FIELDS} } }`;
 
 /** What every paged query selects beside its nodes. */
 const PAGE_INFO = 'pageInfo { hasNextPage endCursor }';
@@ -453,40 +453,40 @@ const PAGE_INFO = 'pageInfo { hasNextPage endCursor }';
 // nearly all of it the 50 labels it may carry, so the largest issue page
 // (MAX_ISSUE_LIMIT) stays near 6,800.
 
-const Q_TEAMS = `query OmadiaLinearTeams($first: Int!, $after: String) {
+const Q_TEAMS = `query IdariaLinearTeams($first: Int!, $after: String) {
   teams(first: $first, after: $after) { nodes { id key name } ${PAGE_INFO} }
 }`;
 
-const Q_WORKFLOW_STATES = `query OmadiaLinearWorkflowStates($first: Int!, $after: String) {
+const Q_WORKFLOW_STATES = `query IdariaLinearWorkflowStates($first: Int!, $after: String) {
   workflowStates(first: $first, after: $after) {
     nodes { id name type position team { id } }
     ${PAGE_INFO}
   }
 }`;
 
-const Q_USERS = `query OmadiaLinearUsers($first: Int!, $after: String) {
+const Q_USERS = `query IdariaLinearUsers($first: Int!, $after: String) {
   users(first: $first, after: $after) { nodes { ${USER_FIELDS} } ${PAGE_INFO} }
 }`;
 
-const Q_LABELS = `query OmadiaLinearLabels($first: Int!, $after: String) {
+const Q_LABELS = `query IdariaLinearLabels($first: Int!, $after: String) {
   issueLabels(first: $first, after: $after) { nodes { id name team { id } } ${PAGE_INFO} }
 }`;
 
-const Q_PROJECTS = `query OmadiaLinearProjects($first: Int!, $after: String) {
+const Q_PROJECTS = `query IdariaLinearProjects($first: Int!, $after: String) {
   projects(first: $first, after: $after) {
     nodes { id name url status { name type } startDate targetDate }
     ${PAGE_INFO}
   }
 }`;
 
-const Q_CYCLES = `query OmadiaLinearCycles($filter: CycleFilter, $first: Int!, $after: String) {
+const Q_CYCLES = `query IdariaLinearCycles($filter: CycleFilter, $first: Int!, $after: String) {
   cycles(filter: $filter, first: $first, after: $after) {
     nodes { id number name startsAt endsAt isActive isNext isPrevious isFuture }
     ${PAGE_INFO}
   }
 }`;
 
-const Q_ISSUES = `query OmadiaLinearIssues($filter: IssueFilter, $first: Int!, $after: String) {
+const Q_ISSUES = `query IdariaLinearIssues($filter: IssueFilter, $first: Int!, $after: String) {
   issues(filter: $filter, first: $first, after: $after, orderBy: updatedAt) {
     nodes {${ISSUE_FIELDS}
     }
@@ -494,7 +494,7 @@ const Q_ISSUES = `query OmadiaLinearIssues($filter: IssueFilter, $first: Int!, $
   }
 }`;
 
-const Q_SEARCH_ISSUES = `query OmadiaLinearSearchIssues($term: String!, $filter: IssueFilter, $first: Int!, $after: String) {
+const Q_SEARCH_ISSUES = `query IdariaLinearSearchIssues($term: String!, $filter: IssueFilter, $first: Int!, $after: String) {
   searchIssues(term: $term, filter: $filter, first: $first, after: $after) {
     nodes {${ISSUE_FIELDS}
     }
@@ -502,7 +502,7 @@ const Q_SEARCH_ISSUES = `query OmadiaLinearSearchIssues($term: String!, $filter:
   }
 }`;
 
-const Q_ISSUE_DETAIL = `query OmadiaLinearIssue($filter: IssueFilter, $comments: Int!) {
+const Q_ISSUE_DETAIL = `query IdariaLinearIssue($filter: IssueFilter, $comments: Int!) {
   issues(filter: $filter, first: 1) {
     nodes {${ISSUE_FIELDS}
       description
@@ -511,7 +511,7 @@ const Q_ISSUE_DETAIL = `query OmadiaLinearIssue($filter: IssueFilter, $comments:
   }
 }`;
 
-const M_ISSUE_CREATE = `mutation OmadiaLinearIssueCreate($input: IssueCreateInput!) {
+const M_ISSUE_CREATE = `mutation IdariaLinearIssueCreate($input: IssueCreateInput!) {
   issueCreate(input: $input) {
     success
     issue {${ISSUE_FIELDS}
@@ -519,7 +519,7 @@ const M_ISSUE_CREATE = `mutation OmadiaLinearIssueCreate($input: IssueCreateInpu
   }
 }`;
 
-const M_ISSUE_UPDATE = `mutation OmadiaLinearIssueUpdate($id: String!, $input: IssueUpdateInput!) {
+const M_ISSUE_UPDATE = `mutation IdariaLinearIssueUpdate($id: String!, $input: IssueUpdateInput!) {
   issueUpdate(id: $id, input: $input) {
     success
     issue {${ISSUE_FIELDS}
@@ -527,7 +527,7 @@ const M_ISSUE_UPDATE = `mutation OmadiaLinearIssueUpdate($id: String!, $input: I
   }
 }`;
 
-const M_COMMENT_CREATE = `mutation OmadiaLinearCommentCreate($input: CommentCreateInput!) {
+const M_COMMENT_CREATE = `mutation IdariaLinearCommentCreate($input: CommentCreateInput!) {
   commentCreate(input: $input) { success comment { ${COMMENT_FIELDS} } }
 }`;
 

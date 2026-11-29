@@ -1,4 +1,4 @@
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 import { createLinearClient, type LinearClient } from './client.js';
 import {
@@ -8,17 +8,17 @@ import {
 } from './connectionStatus.js';
 
 /**
- * `@omadia/integration-linear` — the Linear connection.
+ * `@idaria/integration-linear` — the Linear connection.
  *
  * A `kind: integration` plugin, so it contributes no tools and no prompt. Its
  * whole job is to hold the credential for one Linear workspace and publish the
- * Linear API capability, which `@omadia/plugin-linear` consumes:
+ * Linear API capability, which `@idaria/plugin-linear` consumes:
  *
  *     provides: ["linear.api@2"]        →  ctx.services.provide('linear.api', client)
  *     requires: ["linear.api@^2"]       →  ctx.services.get<LinearClient>('linear.api')
  *
  * The credential never leaves this package: the agent plugin declares
- * `depends_on: ["@omadia/integration-linear"]` and reaches Linear only through
+ * `depends_on: ["@idaria/integration-linear"]` and reaches Linear only through
  * the published client. That is also why the agent must NOT redeclare
  * `linear_api_key` as a setup field of its own — a redeclared field silently
  * overrides the parent's value.
@@ -88,7 +88,7 @@ export { verifyConnection };
 export default { activate, verifyConnection };
 
 // The capability's type surface, re-exported so a consumer can write
-// `import type { LinearClient } from '@omadia/integration-linear'` — the path
+// `import type { LinearClient } from '@idaria/integration-linear'` — the path
 // manifest.yaml's `service_types` entry names.
 export {
   createLinearClient,

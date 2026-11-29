@@ -1,6 +1,6 @@
 {
-  "name": "@omadia/integration-linear",
-  "version": "0.3.2",
+  "name": "@idaria/integration-linear",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "main": "dist/plugin.js",
@@ -11,7 +11,7 @@
       "default": "./dist/plugin.js"
     }
   },
-  "description": "Linear connection for the Omadia harness — holds the personal API key and publishes the Linear API capability 'linear.api@2' (hand-written GraphQL client over ctx.http.fetch, zero runtime dependencies).",
+  "description": "Linear connection for the idaria harness — holds the personal API key and publishes the Linear API capability 'linear.api@2' (hand-written GraphQL client over ctx.http.fetch, zero runtime dependencies).",
   "license": "MIT",
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -21,7 +21,7 @@
     "clean": "rm -rf dist out .test-build *.tsbuildinfo"
   },
   "peerDependencies": {
-    "@omadia/plugin-api": "*"
+    "@idaria/plugin-api": "*"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

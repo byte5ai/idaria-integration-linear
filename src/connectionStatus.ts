@@ -3,7 +3,7 @@ import type {
   PluginConnectionVerdict,
   PluginContext,
   StatusAccessor,
-} from '@omadia/plugin-api';
+} from '@idaria/plugin-api';
 
 import {
   createLinearClient,
@@ -33,7 +33,7 @@ import {
  * No `title` is sent. The plugin cannot see the operator's language, and the
  * admin UI has its own wording for each state.
  *
- * `@omadia/plugin-api` is imported for its types only. A named import of a
+ * `@idaria/plugin-api` is imported for its types only. A named import of a
  * runtime export the host does not have fails the whole module at link time,
  * so the classification is written out here and the plugin loads on every
  * host in its `compat.core` range; a host without the connection check
