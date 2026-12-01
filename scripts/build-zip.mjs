@@ -47,9 +47,7 @@ const pkgRoot = resolve(here, '..');
 const REQUIRED_FILES = ['manifest.yaml'];
 // The package contract lists what a zip may hold: manifest, package.json,
 // dist/, skills/, assets/, README, LICENSE. INTEGRATION.md rides along because
-// it IS the runtime contract dependents are told to read. CONTEXT.md does not:
-// it is the internal per-project domain document, and an operator downloading
-// a plugin is not its audience.
+// it IS the runtime contract dependents are told to read.
 const OPTIONAL_FILES = ['README.md', 'INTEGRATION.md', 'LICENSE'];
 /** The manifest's `lifecycle.entry`. Its absence means the build did not finish. */
 const REQUIRED_IN_DIST = ['plugin.js', 'plugin.d.ts'];

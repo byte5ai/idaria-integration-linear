@@ -12,8 +12,6 @@ capability. This package has no tools, no prompt and no routes.
 - **Install, use, known limits, troubleshooting**: the README of
   `@idaria/plugin-linear` — install this package first, then the tools.
 - **Client contract** (what consumers read): [INTEGRATION.md](./INTEGRATION.md)
-- **Vocabulary**: `CONTEXT.md` in the source repository (not shipped in the
-  plugin package — the zip carries only runtime artefacts)
 
 ## What it does
 

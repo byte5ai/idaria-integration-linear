@@ -75,7 +75,7 @@ setup:
   # which core does not call.
   self_test: false
 
-# The Linear API capability (CONTEXT.md). Provider-side name + major must
+# The Linear API capability. Provider-side name + major must
 # match what `ctx.services.provide` registers; consumers declare
 # `requires: ["linear.api@^2"]`.
 provides:

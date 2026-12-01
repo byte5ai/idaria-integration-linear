@@ -6,11 +6,6 @@ this before writing code against it, and do not trust a training-memory of
 Linear's GraphQL schema, and several methods behave differently from their
 obvious upstream equivalent.
 
-Vocabulary (connection, Linear API capability, lookup, workflow state,
-prepared write, commit, preview) is defined in the `CONTEXT.md` of the
-`idaria-integration-linear` source repository. This file uses those terms
-without redefining them; that document is not shipped in the plugin package.
-
 ## Service registry
 
 | Service name | TypeScript type | Purpose |
