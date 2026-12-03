@@ -135,9 +135,11 @@ POST /api/v1/install/jobs/<id>/configure     # paste the key here
 source directory.
 
 Typechecking resolves `@idaria/plugin-api` through a `paths` alias into the
-adjacent core checkout (`../idaria/middleware/packages/plugin-api/dist`). A
-stale checkout there means typechecking against an outdated host API, so pull
-and rebuild core before trusting a green run.
+adjacent core checkout (`../odoo-bot/middleware/packages/plugin-api/dist`).
+`node <core>/scripts/plugin-sdk-setup.mjs --link <dir holding the plugin checkouts>`
+(script from byte5ai/idaria) builds the core in `~/.idaria/plugin-sdk` and links
+it as `../odoo-bot`. A stale SDK there means typechecking against an outdated
+host API, so rerun the script before trusting a green run.
 
 ## Tests
 
