@@ -17,11 +17,7 @@
     "noImplicitOverride": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    "baseUrl": ".",
-    "paths": {
-      "@idaria/plugin-api": ["../odoo-bot/middleware/packages/plugin-api/dist/index.d.ts"]
-    }
+    "skipLibCheck": true
   },
   "include": ["src/**/*.ts", "tests/**/*.ts"],
   "exclude": ["node_modules", "dist", "out", "scripts", ".test-build"]

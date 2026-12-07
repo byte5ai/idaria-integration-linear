@@ -100,8 +100,7 @@ describe('manifest.yaml ↔ code', () => {
 });
 
 describe('host API', () => {
-  // `compat.core` starts at 1.0, and the connection check arrived in a later
-  // host. A named import of a runtime export an older host lacks fails the
+  // The connection check arrived after the first hosts. A named import of a runtime export an older host lacks fails the
   // whole module at link time, so the host package may be imported for its
   // types only.
   for (const rel of readdirSync(join(root, 'src')).filter((f) => f.endsWith('.ts'))) {
@@ -115,7 +114,7 @@ describe('host API', () => {
   }
 
   it('keeps the range of hosts it loads on', () => {
-    assert.equal(scalar('core'), '>=1.0 <2.0');
+    assert.equal(scalar('core'), '>=1.120.0 <2.0');
   });
 });
 
