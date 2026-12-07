@@ -1,7 +1,6 @@
 {
   // Declaration-only emit for consumers. `@idaria/plugin-linear` points its
-  // tsconfig `paths` at the `dist/*.d.ts` this produces, the same way the
-  // channel packages point at the adjacent core checkout's built dist.
+  // tsconfig `paths` at the `dist/*.d.ts` this produces.
   // The runtime JS comes from esbuild (scripts/build-zip.mjs), not tsc —
   // one bundled dist/plugin.js, zero runtime dependencies.
   "extends": "./tsconfig.json",

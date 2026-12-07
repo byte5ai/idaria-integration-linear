@@ -59,8 +59,7 @@ working key shows as the absence of a red badge plus the answer of the button,
 not as a green badge.
 
 The host package `@idaria/plugin-api` is imported for its types only, so the
-plugin loads on every core in its `compat.core` range. A core that predates
-the connection check ignores the export.
+plugin loads on every core in its `compat.core` range.
 
 ## Why a hand-written GraphQL client
 
@@ -134,16 +133,20 @@ POST /api/v1/install/jobs/<id>/configure     # paste the key here
 `PLUGIN_DEV_DIR` does not work for this package — the Docker stack mounts no
 source directory.
 
-Typechecking resolves `@idaria/plugin-api` through a `paths` alias into the
-adjacent core checkout (`../odoo-bot/middleware/packages/plugin-api/dist`).
-`node <core>/scripts/plugin-sdk-setup.mjs --link <dir holding the plugin checkouts>`
-(script from byte5ai/idaria) builds the core in `~/.idaria/plugin-sdk` and links
-it as `../odoo-bot`. A stale SDK there means typechecking against an outdated
-host API, so rerun the script before trusting a green run.
+`@idaria/plugin-api` comes from npm, pinned to an exact version in
+`devDependencies`; `npm ci` is the whole setup, no core checkout is needed. That
+version equals the lower bound of `compat.core` in `manifest.yaml` (ADR 0405 in
+byte5ai/idaria): the packaging script fails if they differ, so raise both
+together. The host provides the package at runtime (a peer, `external` in the
+bundle).
+
+A version built this way installs only on idaria v0.271.1 or later
+(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
 
 ## Tests
 
 ```bash
+npm ci
 npm test        # node:test via esbuild transpile, no framework
 npm run typecheck
 ```
