@@ -100,7 +100,7 @@ describe('manifest.yaml ↔ code', () => {
 });
 
 describe('host API', () => {
-  // The connection check arrived after the first hosts. A named import of a runtime export an older host lacks fails the
+  // A named import of a runtime export an older host lacks fails the
   // whole module at link time, so the host package may be imported for its
   // types only.
   for (const rel of readdirSync(join(root, 'src')).filter((f) => f.endsWith('.ts'))) {
