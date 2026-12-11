@@ -8,9 +8,9 @@ import { LINEAR_API_SERVICE_NAME, activate } from '../src/plugin.js';
 import { LINEAR_GRAPHQL_ENDPOINT, LinearAuthError, type LinearClient } from '../src/client.js';
 
 /**
- * Activation is small but it is the only place the credential, the host's
+ * Activation is small but it is the only place the secret, the host's
  * allow-listed fetch and the capability registration meet — and each of those
- * three failing quietly looks the same from the outside (an agent plugin that
+ * three failing quietly looks the same from the outside (a capability plugin that
  * "can't reach Linear"). So: the key must come from the vault, the client must
  * go through `ctx.http.fetch` rather than global fetch, the service must be
  * registered under the name the manifest promises, and `close()` must give it

@@ -71,7 +71,7 @@ export type LinearAuthRejection = 'http_401' | 'http_403_auth' | 'protocol_auth_
 
 /**
  * Linear refused the API key: missing, revoked or malformed. Not retryable —
- * the operator has to paste a new key in the plugin's setup.
+ * the administrator has to paste a new key in the plugin's setup.
  */
 export class LinearAuthError extends LinearApiError {
   /** The refusal Linear gave. What the connection status reports as its cause. */
@@ -353,7 +353,7 @@ export interface UpdateIssueInput {
  *
  * Reads are unconditional. The three writes mutate Linear immediately — the
  * prepared-write/commit flow that fronts them for users lives in the Linear
- * agent, not here, because this layer has no conversation to preview into.
+ * capability plugin, not here, because this layer has no chat to preview into.
  */
 export interface LinearClient {
   /** The key's owner. Also what "assign it to me" resolves to. */
@@ -786,7 +786,7 @@ function isAuthFailure(errors: readonly LinearGraphQLErrorEntry[]): boolean {
 }
 
 /**
- * Body markers of a 403 that refuses the credential rather than a permission,
+ * Body markers of a 403 that refuses the secret rather than a permission,
  * a plan or a region. The host applies the same list to every integration; a
  * 403 that names none of them says nothing about the key.
  */

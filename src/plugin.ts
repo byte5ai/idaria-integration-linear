@@ -11,15 +11,15 @@ import {
  * `@idaria/integration-linear` — the Linear connection.
  *
  * A `kind: integration` plugin, so it contributes no tools and no prompt. Its
- * whole job is to hold the credential for one Linear workspace and publish the
+ * whole job is to hold the secret for one Linear workspace and publish the
  * Linear API capability, which `@idaria/plugin-linear` consumes:
  *
  *     provides: ["linear.api@2"]        →  ctx.services.provide('linear.api', client)
  *     requires: ["linear.api@^2"]       →  ctx.services.get<LinearClient>('linear.api')
  *
- * The credential never leaves this package: the agent plugin declares
+ * The secret never leaves this package: the capability plugin declares
  * `depends_on: ["@idaria/integration-linear"]` and reaches Linear only through
- * the published client. That is also why the agent must NOT redeclare
+ * the published client. That is also why the capability plugin must NOT redeclare
  * `linear_api_key` as a setup field of its own — a redeclared field silently
  * overrides the parent's value.
  *
@@ -28,7 +28,7 @@ import {
  * - `activate(ctx)` builds the client and publishes it. It sends nothing to
  *   Linear, so a Linear outage cannot fail an activation or slow a boot.
  * - `verifyConnection(ctx)` answers whether the stored key works. The host
- *   runs it after every activation and on the operator's request, and shows
+ *   runs it after every activation and on the administrator's request, and shows
  *   the verdict in the Store. See src/connectionStatus.ts.
  *
  * Lifecycle budgets: `activate()` has 10 s, `close()` has 5 s, the connection

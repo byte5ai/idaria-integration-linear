@@ -3,7 +3,7 @@ schema_version: "1"
 # ===========================================================================
 # @idaria/integration-linear — the Linear connection
 # ---------------------------------------------------------------------------
-# A `kind: integration` plugin: it holds the credential for one Linear
+# A `kind: integration` plugin: it holds the secret for one Linear
 # workspace and publishes the Linear API capability `linear.api@2`. It carries
 # no toolkit, no prompt and no routes — the Linear tools
 # (`@idaria/plugin-linear`) consume the capability.
@@ -23,8 +23,8 @@ identity:
   # Locale map, not a bare string (#885): a bare string is read as English, so
   # German in this slot would surface as the English description in the Hub.
   description:
-    en: "Connects idaria to one Linear workspace with a personal API key and publishes the Linear API capability, so other plugins can read and change issues without holding the credential themselves."
-    de: "Verbindet idaria über einen persönlichen API-Schlüssel mit einem Linear-Arbeitsbereich und stellt die Linear-API als Fähigkeit bereit, damit andere Plugins Aufgaben lesen und ändern können, ohne den Zugangsschlüssel selbst zu kennen."
+    en: "Connects idaria to one Linear workspace with a personal API key and publishes the Linear API capability, so other plugins can read and change issues without holding the secret themselves."
+    de: "Verbindet idaria über einen persönlichen API-Key mit einem Linear-Arbeitsbereich und stellt die Linear-API als Fähigkeit bereit, damit andere Plugins Aufgaben lesen und ändern können, ohne das Secret selbst zu kennen."
   authors:
     - name: "byte5 GmbH"
       email: "info@idaria.ai"
@@ -40,12 +40,12 @@ compat:
   core: ">=1.120.0 <2.0"
   node: ">=20"
 
-# One activation per orchestrator is safe: the client is a stateless request
+# One activation per agent runtime is safe: the client is a stateless request
 # builder over ctx.http.fetch and holds no cross-instance state.
 multi_instance: true
 privacy_class: "strict"
 
-# No parent integration — this plugin IS the credential holder.
+# No parent integration — this plugin IS the secret holder.
 depends_on: []
 
 lifecycle:
@@ -58,20 +58,20 @@ lifecycle:
 setup:
   guide:
     en: "Create a personal API key in Linear under Settings → Security & access → Personal API keys, then paste it below. The key acts as its owner, so issues created through idaria are attributed to that person."
-    de: "Legen Sie in Linear unter Einstellungen, Sicherheit und Zugriff einen persönlichen API-Schlüssel an und fügen Sie ihn unten ein. Der Schlüssel handelt im Namen seines Besitzers, deshalb erscheinen über idaria angelegte Aufgaben unter diesem Namen."
+    de: "Legen Sie in Linear unter Einstellungen, Sicherheit und Zugriff einen persönlichen API-Key an und fügen Sie ihn unten ein. Der API-Key handelt im Namen seines Besitzers, deshalb erscheinen über idaria angelegte Aufgaben unter diesem Namen."
   fields:
     - key: "linear_api_key"
       type: "secret"
       required: true
       label:
         en: "Linear API key"
-        de: "Linear-API-Schlüssel"
+        de: "Linear-API-Key"
       help:
         en: "Personal API key from Settings → Security & access → Personal API keys. Revoke and re-paste to rotate."
-        de: "Persönlicher Schlüssel aus den Linear-Einstellungen unter Sicherheit und Zugriff. Zum Wechseln alten Schlüssel widerrufen und neuen hier einfügen."
+        de: "Persönlicher API-Key aus den Linear-Einstellungen unter Sicherheit und Zugriff. Zum Wechseln alten API-Key widerrufen und neuen hier einfügen."
       placeholder: "lin_api_..."
   # Whether the key works is answered by the `verifyConnection` export, which
-  # core runs after every activation and on the operator's request and shows
+  # core runs after every activation and on the administrator's request and shows
   # in the Store — see src/connectionStatus.ts. `self_test: true` is a
   # different mechanism: it obliges the plugin to ship an `onConfigure` hook,
   # which core does not call.
