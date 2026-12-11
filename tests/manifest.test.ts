@@ -11,7 +11,7 @@ import { LINEAR_API_SERVICE_NAME } from '../src/plugin.js';
  * Nothing reads `manifest.yaml` at runtime in this package, so every `# ===`
  * comment next to `identity.id` is a promise no compiler keeps. Three of those
  * promises are load-bearing: a version that disagrees with package.json ships
- * a permanently mislabelled artefact (hub versions are immutable), an entry
+ * a permanently mislabelled artefact (idaria Hub versions are immutable), an entry
  * that disagrees with the build produces a plugin core cannot start, and a
  * `provides:` name that disagrees with `ctx.services.provide` produces a
  * capability the Linear tools can never resolve — all three with no error

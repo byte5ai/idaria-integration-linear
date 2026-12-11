@@ -54,7 +54,7 @@ decide is in the log:
 ```
 
 The check sends no badge text of its own. The plugin cannot see the administrator's
-language, and the admin UI words each state itself; the price is that a
+language, and idaria Admin words each state itself; the price is that a
 working key shows as the absence of a red badge plus the answer of the button,
 not as a green badge.
 
@@ -102,11 +102,11 @@ npm run build          # typecheck + tests + out/idaria-integration-linear-<vers
 ```
 
 `npm run build` is a gate, not just a packaging step: a red compiler or a
-failing test cannot produce an uploadable zip. Hub versions are immutable, so a
+failing test cannot produce an uploadable zip. idaria Hub versions are immutable, so a
 bad artefact is a permanent one. `npm run build:only` skips the gate on
 purpose, for iterating on packaging.
 
-Install the zip in the web UI:
+Install the zip in idaria Admin:
 
 1. Open the **Store** (`/store`), choose **Lokal** in the source switch at the
    top (Registry / Lokal / Installiert).
@@ -141,7 +141,7 @@ together. The host provides the package at runtime (a peer, `external` in the
 bundle).
 
 A version built this way installs only on idaria v0.271.1 or later
-(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
+(`compat.core` `>=1.120.0`); check the target hosts before publishing to the idaria Hub.
 
 ## Tests
 

@@ -124,7 +124,7 @@ describe('connection check — the key works', () => {
     assert.deepEqual(await verifyConnection(h.ctx), { status: 'connected', detail: 'ada' });
   });
 
-  it('sends no title — the admin UI words each state in the administrator\'s language', async () => {
+  it('sends no title — idaria Admin words each state in the administrator\'s language', async () => {
     const h = createHarness(json(VIEWER));
 
     assert.ok(!('title' in (await verifyConnection(h.ctx))));

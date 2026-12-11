@@ -31,7 +31,7 @@ import {
  * dead key would take Linear away from every chat.
  *
  * No `title` is sent. The plugin cannot see the administrator's language, and the
- * admin UI has its own wording for each state.
+ * idaria Admin has its own wording for each state.
  *
  * `@idaria/plugin-api` is imported for its types only. A named import of a
  * runtime export the host does not have fails the whole module at link time,
