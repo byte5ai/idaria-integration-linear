@@ -13,13 +13,13 @@ import {
 } from './client.js';
 
 /**
- * Whether the stored API key works, where the operator can see it.
+ * Whether the stored API key works, where the administrator can see it.
  *
  * Two writers feed the plugin's status, which the host shows as a badge in the
  * Store and as a banner on the plugin's page:
  *
  * - the host, which runs {@link verifyConnection} after every activation and
- *   when the operator presses "check connection";
+ *   when the administrator presses "check connection";
  * - {@link CallTimeStatusReporter}, because that check runs at those two
  *   moments only: a key revoked in Linear while the plugin is up is first
  *   seen by an ordinary request.
@@ -27,10 +27,10 @@ import {
  * Both follow one rule. Only an explicit refusal of the key is a verdict on
  * the key. A timeout, a 5xx, a rate limit or an unreachable network says
  * nothing about it and leaves the status as it was — a red status also
- * withholds a plugin's tools from the orchestrator, so an outage read as a
- * dead key would take Linear away from every conversation.
+ * withholds a plugin's tools from the agents, so an outage read as a
+ * dead key would take Linear away from every chat.
  *
- * No `title` is sent. The plugin cannot see the operator's language, and the
+ * No `title` is sent. The plugin cannot see the administrator's language, and the
  * admin UI has its own wording for each state.
  *
  * `@idaria/plugin-api` is imported for its types only. A named import of a
@@ -69,7 +69,7 @@ function describe(err: unknown): string {
  * plugin's own allow-listed fetch.
  *
  * - `connected` — Linear answered with the key's owner, who goes into
- *   `detail` so the operator sees whose key this is.
+ *   `detail` so the administrator sees whose key this is.
  * - `rejected` — Linear refused the key; `cause` names the refusal.
  * - `inconclusive` — everything else, a missing key or a missing outbound
  *   grant included. The reason goes to the log, because an inconclusive

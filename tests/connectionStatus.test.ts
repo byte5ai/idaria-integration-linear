@@ -12,7 +12,7 @@ import {
 } from '../src/connectionStatus.js';
 
 /**
- * The connection check is the one place this plugin tells an operator "your
+ * The connection check is the one place this plugin tells an administrator "your
  * key is wrong", and the host acts on that sentence: a rejected verdict turns
  * the plugin red and withholds its tools. So the cases below are split by the
  * only distinction that matters — did Linear refuse the key, or did the check
@@ -124,7 +124,7 @@ describe('connection check — the key works', () => {
     assert.deepEqual(await verifyConnection(h.ctx), { status: 'connected', detail: 'ada' });
   });
 
-  it('sends no title — the admin UI words each state in the operator\'s language', async () => {
+  it('sends no title — the admin UI words each state in the administrator\'s language', async () => {
     const h = createHarness(json(VIEWER));
 
     assert.ok(!('title' in (await verifyConnection(h.ctx))));

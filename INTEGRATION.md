@@ -46,7 +46,7 @@ So `package.json` of the consumer lists it nowhere: resolve the types at build
 time, for example with a `paths` entry in `tsconfig.json` that points at this
 package's `dist/plugin.d.ts`. Do **not** add it to `peerDependencies`. The
 host's upload check compares that list with its own packages only, so a
-sibling plugin named there is reported to the operator as a missing
+sibling plugin named there is reported to the administrator as a missing
 dependency on every upload, however correctly it is installed.
 
 Two rules that fail silently rather than loudly if you break them:
@@ -57,7 +57,7 @@ Two rules that fail silently rather than loudly if you break them:
 - **Do not construct `createLinearClient` yourself** in a consumer. The key
   lives in this plugin's vault namespace and the outbound allow-list
   (`api.linear.app`) is granted to this plugin only — a client built elsewhere
-  either has no credential or no egress. It would also report nothing to the
+  either has no secret or no egress. It would also report nothing to the
   connection status (below).
 
 ## `LinearClient` — verbatim
@@ -318,16 +318,16 @@ Exported constants: `LINEAR_GRAPHQL_ENDPOINT`, `DEFAULT_ISSUE_LIMIT` (25),
 - **These three writes mutate Linear immediately.** The
   prepared-write/preview/commit flow that fronts them for users belongs in the
   consuming plugin (`@idaria/plugin-linear`), not here — this layer has no
-  conversation to preview into.
+  chat to preview into.
 
 ## Connection status
 
-Whether the stored key works is visible to the operator in the Store: a red
+Whether the stored key works is visible to the administrator in the Store: a red
 badge and a banner on the plugin's page when Linear refused the key, and a
 "check connection" button that answers on request. Two things feed it.
 
 - **The connection check.** The plugin exports `verifyConnection(ctx)` next to
-  `activate`. The host runs it after every activation and when the operator
+  `activate`. The host runs it after every activation and when the administrator
   presses the button. It sends one `viewer` query and answers:
 
   | Verdict | When |
@@ -364,7 +364,7 @@ class LinearApiError extends Error {
 }
 
 /** Linear refused the key: missing, revoked or malformed. Not retryable —
- *  the operator must paste a new key. */
+ *  the administrator must paste a new key. */
 class LinearAuthError extends LinearApiError {
   /** 'http_401' | 'http_403_auth' | 'protocol_auth_failure' — the same three
    *  cases as in the connection-check table above. */

@@ -1,6 +1,6 @@
 # @idaria/integration-linear
 
-The **Linear connection** for idaria: it holds the credential for one Linear
+The **Linear connection** for idaria: it holds the secret for one Linear
 workspace and publishes the **Linear API capability** (`linear.api@2`) so other
 plugins can read and change issues without ever seeing the key.
 
@@ -44,7 +44,7 @@ Only an explicit refusal of the key counts as rejected — HTTP 401, a 403 that
 names authentication, or an authentication error inside the GraphQL answer. A
 timeout, a 5xx, a rate limit or an unreachable network is "could not be
 checked" and leaves the status as it was, because a red status also withholds
-a plugin's tools from the orchestrator. The reason for a check that could not
+a plugin's tools from the agents. The reason for a check that could not
 decide is in the log:
 
 ```
@@ -53,7 +53,7 @@ decide is in the log:
 [linear] connection check inconclusive — linear: HTTP 502
 ```
 
-The check sends no badge text of its own. The plugin cannot see the operator's
+The check sends no badge text of its own. The plugin cannot see the administrator's
 language, and the admin UI words each state itself; the price is that a
 working key shows as the absence of a red badge plus the answer of the button,
 not as a green badge.
@@ -90,7 +90,7 @@ person, and "assign it to me" resolves to them.
 **Changing the key:** open the connection's page in the Store → section
 **Setup-Felder editieren** → field `linear_api_key` (shown as "gespeichert ·
 neu eintippen zum Überschreiben") → type the new key → **Speichern**. The
-plugin is reactivated, the agent with it, and the connection is checked
+plugin is reactivated, the capability plugin with it, and the connection is checked
 again. To rotate, create the new key in Linear, paste it here, then revoke
 the old one.
 
@@ -112,16 +112,16 @@ Install the zip in the web UI:
    top (Registry / Lokal / Installiert).
 2. In the box "Neues Agent-Package hochladen." → **Datei wählen** → the zip.
    Expect "✓ Hochgeladen"; the card **Linear** (kind integration) appears.
-3. Install the card, paste the key into **Linear-API-Schlüssel** in the
+3. Install the card, paste the key into **Linear-API-Key** in the
    drawer's "Einrichtung", **Installation bestätigen**.
 4. On the plugin's page press **Verbindung testen**.
 
 **Updating:** upload a newer zip the same way. It replaces the installed
-version, carries the settings over and reactivates the plugin and the agent
-that depends on it; there is no install step. A version that is already
+version, carries the settings over and reactivates the plugin and the capability
+plugin that depends on it; there is no install step. A version that is already
 installed, or an older one, is rejected. When a release changes the
 capability version (`linear.api@1` → `@2`), upload this package before the
-agent.
+capability plugin.
 
 Or via the API:
 
