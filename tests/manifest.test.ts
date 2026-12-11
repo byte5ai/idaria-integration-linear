@@ -114,7 +114,7 @@ describe('host API', () => {
   }
 
   it('keeps the range of hosts it loads on', () => {
-    assert.equal(scalar('core'), '>=1.120.0 <2.0');
+    assert.equal(scalar('core'), '>=2.0.0 <3.0');
   });
 });
 
