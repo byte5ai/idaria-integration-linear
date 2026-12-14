@@ -353,7 +353,7 @@ export interface UpdateIssueInput {
  *
  * Reads are unconditional. The three writes mutate Linear immediately — the
  * prepared-write/commit flow that fronts them for users lives in the Linear
- * capability plugin, not here, because this layer has no chat to preview into.
+ * tools plugin (`@idaria/plugin-linear`), not here, because this layer has no chat to preview into.
  */
 export interface LinearClient {
   /** The key's owner. Also what "assign it to me" resolves to. */

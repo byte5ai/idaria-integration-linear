@@ -17,9 +17,9 @@ import {
  *     provides: ["linear.api@2"]        →  ctx.services.provide('linear.api', client)
  *     requires: ["linear.api@^2"]       →  ctx.services.get<LinearClient>('linear.api')
  *
- * The secret never leaves this package: the capability plugin declares
+ * The secret never leaves this package: `@idaria/plugin-linear` declares
  * `depends_on: ["@idaria/integration-linear"]` and reaches Linear only through
- * the published client. That is also why the capability plugin must NOT redeclare
+ * the published client. That is also why the consuming plugin must NOT redeclare
  * `linear_api_key` as a setup field of its own — a redeclared field silently
  * overrides the parent's value.
  *

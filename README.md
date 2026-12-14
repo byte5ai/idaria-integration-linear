@@ -18,7 +18,7 @@ capability. This package has no tools, no prompt and no routes.
 `activate(ctx)` reads `linear_api_key` from the plugin vault, builds a GraphQL
 client over the host's allow-listed `ctx.http.fetch`, and registers it as
 `linear.api`. It sends nothing to Linear, so a Linear outage cannot fail an
-activation or slow a core boot.
+activation or slow a kernel boot.
 
 Egress is the one host `api.linear.app`, declared in
 `permissions.network.outbound`. There is no other network surface.
@@ -27,7 +27,7 @@ Egress is the one host `api.linear.app`, declared in
 
 Whether the stored key works shows in the Store, not only in a log:
 
-- After every activation — install, boot, a changed key — core runs the
+- After every activation — install, boot, a changed key — the kernel runs the
   plugin's `verifyConnection` export: one `viewer` query, four seconds at
   most. A key Linear refuses turns the plugin's badge red and puts a banner on
   its page.
@@ -90,7 +90,8 @@ person, and "assign it to me" resolves to them.
 **Changing the key:** open the connection's page in the Store → section
 **Setup-Felder editieren** → field `linear_api_key` (shown as "gespeichert ·
 neu eintippen zum Überschreiben") → type the new key → **Speichern**. The
-plugin is reactivated, the capability plugin with it, and the connection is checked
+plugin is reactivated, the Linear tools plugin (`@idaria/plugin-linear`)
+with it, and the connection is checked
 again. To rotate, create the new key in Linear, paste it here, then revoke
 the old one.
 
@@ -109,19 +110,19 @@ purpose, for iterating on packaging.
 Install the zip in idaria Admin:
 
 1. Open the **Store** (`/store`), choose **Lokal** in the source switch at the
-   top (Registry / Lokal / Installiert).
-2. In the box "Neues Agent-Package hochladen." → **Datei wählen** → the zip.
-   Expect "✓ Hochgeladen"; the card **Linear** (kind integration) appears.
+   top (Quellen / Lokal / Installiert).
+2. Press **Plugin-ZIP hochladen** and choose the zip. The card **Linear**
+   (kind integration) appears.
 3. Install the card, paste the key into **Linear-API-Key** in the
    drawer's "Einrichtung", **Installation bestätigen**.
 4. On the plugin's page press **Verbindung testen**.
 
 **Updating:** upload a newer zip the same way. It replaces the installed
-version, carries the settings over and reactivates the plugin and the capability
-plugin that depends on it; there is no install step. A version that is already
+version, carries the settings over and reactivates the plugin and the Linear tools
+plugin (`@idaria/plugin-linear`) that depends on it; there is no install step. A version that is already
 installed, or an older one, is rejected. When a release changes the
-capability version (`linear.api@1` → `@2`), upload this package before the
-capability plugin.
+capability version (`linear.api@1` → `@2`), upload this package before
+`@idaria/plugin-linear`.
 
 Or via the API:
 
@@ -134,13 +135,13 @@ POST /api/v1/install/jobs/<id>/configure     # paste the key here
 source directory.
 
 `@idaria/plugin-api` comes from npm, pinned to an exact version in
-`devDependencies`; `npm ci` is the whole setup, no core checkout is needed. That
+`devDependencies`; `npm ci` is the whole setup, no kernel checkout is needed. That
 version equals the lower bound of `compat.core` in `manifest.yaml` (ADR 0405 in
 byte5ai/idaria): the packaging script fails if they differ, so raise both
 together. The host provides the package at runtime (a peer, `external` in the
 bundle).
 
-A version built this way installs only on an idaria release of the core 2.x line
+A version built this way installs only on an idaria release of the kernel 2.x line
 (`compat.core` `>=2.0.0 <3.0`); check the target hosts before publishing to the idaria Hub.
 
 ## Tests
@@ -162,7 +163,7 @@ pointed at a real workspace.
 ## Deviations from the package contract
 
 Two rules in the boilerplate package contract
-(`idaria/middleware/assets/boilerplate/agent-integration/CLAUDE.md`,
+(`idaria/kernel/assets/boilerplate/integration/CLAUDE.md`,
 "Stolperfallen") are not followed here. Both are deliberate, and both are
 written down rather than left as a surprise:
 
