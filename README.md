@@ -59,7 +59,7 @@ working key shows as the absence of a red badge plus the answer of the button,
 not as a green badge.
 
 The host package `@idaria/plugin-api` is imported for its types only, so the
-plugin loads on every core in its `compat.core` range.
+plugin loads on every kernel in its `compat.core` range.
 
 ## Why a hand-written GraphQL client
 
