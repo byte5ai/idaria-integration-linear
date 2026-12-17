@@ -1,6 +1,6 @@
 # @idaria/integration-linear
 
-The **Linear connection** for idaria: it holds the credential for one Linear
+The **Linear connection** for idaria: it holds the secret for one Linear
 workspace and publishes the **Linear API capability** (`linear.api@2`) so other
 plugins can read and change issues without ever seeing the key.
 
@@ -18,7 +18,7 @@ capability. This package has no tools, no prompt and no routes.
 `activate(ctx)` reads `linear_api_key` from the plugin vault, builds a GraphQL
 client over the host's allow-listed `ctx.http.fetch`, and registers it as
 `linear.api`. It sends nothing to Linear, so a Linear outage cannot fail an
-activation or slow a core boot.
+activation or slow a kernel boot.
 
 Egress is the one host `api.linear.app`, declared in
 `permissions.network.outbound`. There is no other network surface.
@@ -27,7 +27,7 @@ Egress is the one host `api.linear.app`, declared in
 
 Whether the stored key works shows in the Store, not only in a log:
 
-- After every activation — install, boot, a changed key — core runs the
+- After every activation — install, boot, a changed key — the kernel runs the
   plugin's `verifyConnection` export: one `viewer` query, four seconds at
   most. A key Linear refuses turns the plugin's badge red and puts a banner on
   its page.
@@ -44,7 +44,7 @@ Only an explicit refusal of the key counts as rejected — HTTP 401, a 403 that
 names authentication, or an authentication error inside the GraphQL answer. A
 timeout, a 5xx, a rate limit or an unreachable network is "could not be
 checked" and leaves the status as it was, because a red status also withholds
-a plugin's tools from the orchestrator. The reason for a check that could not
+a plugin's tools from the agents. The reason for a check that could not
 decide is in the log:
 
 ```
@@ -53,13 +53,13 @@ decide is in the log:
 [linear] connection check inconclusive — linear: HTTP 502
 ```
 
-The check sends no badge text of its own. The plugin cannot see the operator's
-language, and the admin UI words each state itself; the price is that a
+The check sends no badge text of its own. The plugin cannot see the administrator's
+language, and idaria Admin words each state itself; the price is that a
 working key shows as the absence of a red badge plus the answer of the button,
 not as a green badge.
 
 The host package `@idaria/plugin-api` is imported for its types only, so the
-plugin loads on every core in its `compat.core` range.
+plugin loads on every kernel in its `compat.core` range.
 
 ## Why a hand-written GraphQL client
 
@@ -90,7 +90,8 @@ person, and "assign it to me" resolves to them.
 **Changing the key:** open the connection's page in the Store → section
 **Setup-Felder editieren** → field `linear_api_key` (shown as "gespeichert ·
 neu eintippen zum Überschreiben") → type the new key → **Speichern**. The
-plugin is reactivated, the agent with it, and the connection is checked
+plugin is reactivated, the Linear tools plugin (`@idaria/plugin-linear`)
+with it, and the connection is checked
 again. To rotate, create the new key in Linear, paste it here, then revoke
 the old one.
 
@@ -102,26 +103,26 @@ npm run build          # typecheck + tests + out/idaria-integration-linear-<vers
 ```
 
 `npm run build` is a gate, not just a packaging step: a red compiler or a
-failing test cannot produce an uploadable zip. Hub versions are immutable, so a
+failing test cannot produce an uploadable zip. idaria Hub versions are immutable, so a
 bad artefact is a permanent one. `npm run build:only` skips the gate on
 purpose, for iterating on packaging.
 
-Install the zip in the web UI:
+Install the zip in idaria Admin:
 
 1. Open the **Store** (`/store`), choose **Lokal** in the source switch at the
-   top (Registry / Lokal / Installiert).
-2. In the box "Neues Agent-Package hochladen." → **Datei wählen** → the zip.
-   Expect "✓ Hochgeladen"; the card **Linear** (kind integration) appears.
-3. Install the card, paste the key into **Linear-API-Schlüssel** in the
+   top (Quellen / Lokal / Installiert).
+2. Press **Plugin-ZIP hochladen** and choose the zip. The card **Linear**
+   (kind integration) appears.
+3. Install the card, paste the key into **Linear-API-Key** in the
    drawer's "Einrichtung", **Installation bestätigen**.
 4. On the plugin's page press **Verbindung testen**.
 
 **Updating:** upload a newer zip the same way. It replaces the installed
-version, carries the settings over and reactivates the plugin and the agent
-that depends on it; there is no install step. A version that is already
+version, carries the settings over and reactivates the plugin and the Linear tools
+plugin (`@idaria/plugin-linear`) that depends on it; there is no install step. A version that is already
 installed, or an older one, is rejected. When a release changes the
-capability version (`linear.api@1` → `@2`), upload this package before the
-agent.
+capability version (`linear.api@1` → `@2`), upload this package before
+`@idaria/plugin-linear`.
 
 Or via the API:
 
@@ -134,14 +135,14 @@ POST /api/v1/install/jobs/<id>/configure     # paste the key here
 source directory.
 
 `@idaria/plugin-api` comes from npm, pinned to an exact version in
-`devDependencies`; `npm ci` is the whole setup, no core checkout is needed. That
+`devDependencies`; `npm ci` is the whole setup, no kernel checkout is needed. That
 version equals the lower bound of `compat.core` in `manifest.yaml` (ADR 0405 in
 byte5ai/idaria): the packaging script fails if they differ, so raise both
 together. The host provides the package at runtime (a peer, `external` in the
 bundle).
 
-A version built this way installs only on idaria v0.271.1 or later
-(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
+A version built this way installs only on an idaria release of the kernel 2.x line
+(`compat.core` `>=2.0.0 <3.0`); check the target hosts before publishing to the idaria Hub.
 
 ## Tests
 
@@ -162,7 +163,7 @@ pointed at a real workspace.
 ## Deviations from the package contract
 
 Two rules in the boilerplate package contract
-(`idaria/middleware/assets/boilerplate/agent-integration/CLAUDE.md`,
+(`idaria/kernel/assets/boilerplate/integration/CLAUDE.md`,
 "Stolperfallen") are not followed here. Both are deliberate, and both are
 written down rather than left as a surprise:
 
